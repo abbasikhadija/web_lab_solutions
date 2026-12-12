@@ -20,12 +20,3 @@ and **viva points** (exam-ready definitions).
 
 `node_modules` is not included — `npm install` downloads it (needs Node.js LTS).
 
-## Not code (do these yourself)
-Screenshots (Network tab, status codes, selector/specificity screenshots), Flexbox Froggy,
-Grid Garden, freeCodeCamp, and the actual Netlify/Vercel deploy. The READMEs explain
-exactly what to click and what you should see.
-
-## Lab-exam tip
-The course rule: *you must be able to explain every line you submit.* Before the exam,
-re-type at least `lab.js` (Week 05–06), `todo.html` (Week 07) and `UserList.jsx` (Week 16)
-from memory — they combine almost every concept.
