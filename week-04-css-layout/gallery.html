@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Activity A (Flexbox gallery) + Activity B (justify-content) -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flexbox gallery</title>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 1rem; }
+      .photo { background: #ddd; padding: 2rem 1rem; text-align: center; }
+
+      /* ---------- Activity A ---------- */
+      .gallery {
+        display: flex; /* children sit in a row */
+        flex-wrap: wrap; /* move to next line instead of overflowing */
+        gap: 1rem; /* space between items (no margins on .photo) */
+      }
+      .photo {
+        flex: 1 1 160px; /* grow, shrink, prefer 160px wide -> wraps 4 -> 2 -> 1 */
+      }
+
+      /* ---------- Activity B ----------
+         Uncomment the block below. Photos get a FIXED width so leftover space
+         remains, then justify-content decides where that space goes. */
+      /*
+      .photo { flex: 0 0 120px; }
+      .gallery { justify-content: space-between; }
+      */
+      /* Try one at a time:
+         flex-start    |■■■      |  all to the start
+         center        |   ■■■   |  grouped in the middle
+         flex-end      |      ■■■|  all to the end
+         space-between |■   ■   ■|  no space at edges
+         space-around  | ■  ■  ■ |  half-space at edges
+         space-evenly  |  ■  ■  ■|  equal space everywhere */
+    </style>
+  </head>
+  <body>
+    <h1>Flexbox gallery</h1>
+    <section class="gallery">
+      <div class="photo">1</div><div class="photo">2</div><div class="photo">3</div>
+      <div class="photo">4</div><div class="photo">5</div><div class="photo">6</div>
+    </section>
+  </body>
+</html>

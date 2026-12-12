@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- localStorage: one key, one value. Refresh and the name is still there. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One key, one value</title>
+  </head>
+  <body>
+    <input id="name" placeholder="Your name" />
+    <button type="button" id="save">Save</button>
+    <p id="out"></p>
+
+    <script>
+      const input = document.querySelector("#name");
+      const out = document.querySelector("#out");
+
+      // getItem returns the saved string, or null on the first visit
+      const saved = localStorage.getItem("demo-name");
+      if (saved) {
+        input.value = saved;
+        out.textContent = "Welcome back, " + saved;
+      }
+
+      document.querySelector("#save").addEventListener("click", () => {
+        const name = input.value.trim();
+        localStorage.setItem("demo-name", name); // a plain string, no JSON needed
+        out.textContent = "Saved: " + name;
+      });
+      // Check: F12 -> Application -> Local Storage -> key "demo-name"
+    </script>
+  </body>
+</html>

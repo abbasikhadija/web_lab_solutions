@@ -1,0 +1,41 @@
+/* Activity C — seven selector types. Specificity shown as (id, class, element). */
+
+/* 1. Tag selector (0,0,1): every <h1> */
+h1 {
+  color: navy;
+  font-size: 2rem;
+}
+
+/* 2. Class selector (0,1,0): only elements with class="note" */
+.note {
+  color: teal;
+  font-weight: bold;
+}
+
+/* 3. ID selector (1,0,0): the ONE element with id="alert" */
+#alert {
+  background: #fff3cd;
+  padding: 8px;
+}
+
+/* 4. Attribute selector (0,1,1): only inputs whose type is email */
+input[type="email"] {
+  border: 2px solid teal;
+  padding: 8px;
+}
+
+/* 5. Pseudo-class (0,1,1): a link while the mouse is over it */
+a:hover {
+  color: crimson;
+  text-decoration: underline;
+}
+
+/* 6. Odd list items: 1st and 3rd (HTML, Git) */
+li:nth-child(odd) {
+  background: #e3f2fd;
+}
+
+/* 7. Even list items: 2nd and 4th (CSS, JavaScript) */
+li:nth-child(even) {
+  background: #fff3e0;
+}

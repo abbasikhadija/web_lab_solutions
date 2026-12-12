@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Activity E: the five position values in one small page -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS position</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 1.5rem; font-family: system-ui, sans-serif; }
+      .row { display: flex; gap: 10px; padding: 10px; background: #3949ab; border-radius: 6px; margin-bottom: 1rem; }
+      .sq { width: 72px; height: 72px; border-radius: 6px; }
+      .purple { background: #7c4dff; }
+      .navy { background: #1a237e; }
+      .mint { background: #69f0ae; }
+
+      /* 1. STATIC (default): normal flow, top/left are ignored */
+      .static { position: static; }
+
+      /* 2a. RELATIVE: moves from its normal spot, but its old space stays reserved */
+      .relative { position: relative; top: 20px; left: 20px; }
+
+      /* 2b. ABSOLUTE: removed from the flow; neighbours close the gap.
+             Measured from the nearest ancestor with position: relative */
+      .abs-parent { position: relative; min-height: 120px; }
+      .absolute { position: absolute; top: 30px; right: 20px; }
+
+      /* 3a. FIXED: pinned to the browser window, ignores scrolling */
+      .fixed { position: fixed; right: 1rem; bottom: 1rem; }
+
+      /* 3b. STICKY: normal until it reaches top: 0, then sticks — only inside its parent */
+      .sticky-parent { min-height: 150vh; background: #f8bbd0; padding: 8px; border-radius: 6px; }
+      .sticky { position: sticky; top: 0; }
+    </style>
+  </head>
+  <body>
+    <h2>1. Static</h2>
+    <div class="row">
+      <div class="sq purple static"></div><div class="sq navy static"></div><div class="sq mint static"></div>
+    </div>
+
+    <h2>2a. Relative (middle box nudged, gap kept)</h2>
+    <div class="row">
+      <div class="sq purple"></div><div class="sq navy relative"></div><div class="sq mint"></div>
+    </div>
+
+    <h2>2b. Absolute (mint leaves the row, pins to parent)</h2>
+    <div class="row abs-parent">
+      <div class="sq purple"></div><div class="sq navy"></div><div class="sq mint absolute"></div>
+    </div>
+
+    <h2>3. Fixed (bottom-right) vs Sticky (inside pink) — scroll</h2>
+    <div class="sq mint fixed" title="fixed"></div>
+    <div class="sticky-parent">
+      <div class="sq mint sticky" title="sticky"></div>
+      <p>Keep scrolling. Sticky stays at the top while pink is on screen.</p>
+    </div>
+    <p style="height: 60vh">When pink is gone, sticky is gone too. Fixed is still here.</p>
+  </body>
+</html>

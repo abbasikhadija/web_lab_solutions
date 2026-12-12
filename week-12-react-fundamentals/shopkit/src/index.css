@@ -1,0 +1,54 @@
+/* Global styles for the whole app */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f6f7fb;
+  color: #222;
+}
+
+.container {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 1rem 2rem;
+  background: #1a237e;
+  color: white;
+}
+.site-header nav { display: flex; gap: 1rem; }
+.site-header a { color: white; }
+
+.hero {
+  background: #e3f2fd;
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+/* Grid from Week 04: responsive cards with no media query */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.badge {
+  background: crimson;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  background: #eee;
+}

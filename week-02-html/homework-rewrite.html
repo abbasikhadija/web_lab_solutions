@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Week 02 Homework Task 2: the div-soup blog rewritten with semantic tags -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Blog</title>
+  </head>
+  <body>
+    <!-- div.top  ->  header -->
+    <header>
+      <!-- div.big-text  ->  h1 (the page title) -->
+      <h1>My Blog</h1>
+      <!-- div.links + span onclick  ->  nav + a real link (works without JS, keyboard friendly) -->
+      <nav>
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- div.post  ->  article (a blog post makes sense on its own) -->
+      <article>
+        <!-- div.post-title  ->  h2 -->
+        <h2>First Post</h2>
+        <!-- div.date  ->  time with a machine-readable datetime -->
+        <p><time datetime="2026-08-09">Aug 9 2026</time></p>
+        <!-- div.post-body  ->  p -->
+        <p>Hello world</p>
+      </article>
+    </main>
+  </body>
+</html>

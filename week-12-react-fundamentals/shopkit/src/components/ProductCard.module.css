@@ -1,0 +1,15 @@
+/* CSS Module: Vite renames these classes so they only apply to ProductCard */
+.card {
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: white;
+}
+
+.title {
+  font-size: 1.25rem;
+}
+
+.price {
+  font-weight: 700;
+}

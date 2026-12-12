@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Week 01 Lab: first page + proof of DevTools -->
+<!-- lang="en" tells browsers and screen readers the page language -->
+<html lang="en">
+  <head>
+    <!-- charset: so special characters display correctly -->
+    <meta charset="UTF-8" />
+    <!-- viewport: makes the page scale properly on phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- title: text shown in the browser tab -->
+    <title>Hello Web</title>
+  </head>
+  <body>
+    <h1>Hello, Web Engineering</h1>
+
+    <p>My name is <strong>Sultan</strong> and this is my first page.</p>
+
+    <!-- Activity E: short bio paragraph -->
+    <p>
+      I am a Computer Science student at Sukkur IBA University. I enjoy building
+      full-stack web applications and learning how browsers and servers talk.
+    </p>
+
+    <!-- Activity E: unordered list of three things to build -->
+    <h2>Things I want to build this semester</h2>
+    <ul>
+      <li>A responsive portfolio website</li>
+      <li>A to-do app that saves data in the browser</li>
+      <li>A React app that loads data from an API</li>
+    </ul>
+
+    <!-- Button with an id so JavaScript can find it -->
+    <button id="greet">Click me</button>
+
+    <script>
+      // Find the button by its id and run a function when it is clicked
+      document.getElementById("greet").addEventListener("click", () => {
+        alert("The button works.");
+      });
+
+      // LAB: one deliberate Console error.
+      // Remove the // on the next line, save, and open DevTools > Console.
+      // document.getElementById("missing-button").addEventListener("click", () => {});
+      // Error: "Cannot read properties of null (reading 'addEventListener')"
+      // Explanation: no element has id="missing-button", so getElementById returns
+      // null, and you cannot call addEventListener on null.
+    </script>
+  </body>
+</html>

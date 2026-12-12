@@ -1,0 +1,33 @@
+/* Activity B — change ONE line at a time and look at the page.
+   The values below are the FINAL step (all three changes done).
+   Starting values were: padding 20px, border 2px, margin 16px. */
+
+body {
+  background: #e8e8e8; /* grey page so the margin is visible */
+}
+
+.box {
+  width: 280px; /* content width */
+  padding: 40px; /* step 1: 20px -> 40px  = more blue space inside the border */
+  border: 8px solid navy; /* step 2: 2px -> 8px  = thicker edge */
+  margin: 40px; /* step 3: 16px -> 40px  = bigger grey gap between boxes */
+  background: #e3f2fd; /* background fills content + padding (not margin) */
+}
+/* Note: the gap between the two boxes is 40px, not 80px.
+   Vertical margins of siblings COLLAPSE into the larger value. */
+
+/* Card using custom properties (CSS variables) */
+:root {
+  --card-bg: #ffffff;
+  --card-border: #333;
+  --space: 20px;
+}
+
+.card {
+  width: 300px;
+  padding: var(--space);
+  border: 2px solid var(--card-border);
+  margin: 16px;
+  background: var(--card-bg);
+  border-radius: 8px;
+}

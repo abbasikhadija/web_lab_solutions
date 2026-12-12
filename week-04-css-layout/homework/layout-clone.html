@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Homework Task 2: grey-box clone of a typical news/shop homepage.
+     Grid for the page shell, Flexbox inside the header and cards. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grey-box layout clone</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      .grey { background: #ccc; border-radius: 6px; }
+
+      /* PAGE SHELL = GRID. Mobile first: everything in one column */
+      .page {
+        display: grid;
+        grid-template-areas:
+          "header"
+          "hero"
+          "main"
+          "sidebar"
+          "footer";
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .header { grid-area: header; }
+      .hero { grid-area: hero; height: 200px; }
+      .main { grid-area: main; }
+      .sidebar { grid-area: sidebar; min-height: 150px; }
+      .footer { grid-area: footer; height: 80px; }
+
+      /* Wider screens: sidebar moves to the right */
+      @media (min-width: 768px) {
+        .page {
+          grid-template-columns: 3fr 1fr;
+          grid-template-areas:
+            "header header"
+            "hero hero"
+            "main sidebar"
+            "footer footer";
+        }
+      }
+
+      /* HEADER = FLEXBOX: logo left, links right */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .logo { width: 100px; height: 40px; background: #999; }
+      .links { display: flex; gap: 0.5rem; }
+      .link { width: 60px; height: 20px; background: #999; }
+
+      /* CARDS: a responsive grid of cards */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+      /* Inside each card = FLEXBOX column */
+      .card { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.75rem; }
+      .card .img { height: 120px; background: #999; }
+      .card .line { height: 12px; background: #999; }
+      .card .short { width: 60%; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header grey">
+        <div class="logo"></div>
+        <nav class="links">
+          <div class="link"></div><div class="link"></div><div class="link"></div>
+        </nav>
+      </header>
+      <section class="hero grey"></section>
+      <main class="main">
+        <div class="cards">
+          <article class="card grey"><div class="img"></div><div class="line"></div><div class="line short"></div></article>
+          <article class="card grey"><div class="img"></div><div class="line"></div><div class="line short"></div></article>
+          <article class="card grey"><div class="img"></div><div class="line"></div><div class="line short"></div></article>
+          <article class="card grey"><div class="img"></div><div class="line"></div><div class="line short"></div></article>
+        </div>
+      </main>
+      <aside class="sidebar grey"></aside>
+      <footer class="footer grey"></footer>
+    </div>
+  </body>
+</html>

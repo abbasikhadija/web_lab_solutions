@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Homework Task 4: break and fix. Each bug is shown broken -> fixed in the CSS comments. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Layout debug</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; }
+
+      /* ===== BUG 1: flex items overflow =====
+         BROKEN:  .tags { display: flex; }
+                  -> items stay on one line and cause a horizontal scrollbar at 320px.
+         FIXED:   add flex-wrap: wrap so items move to the next line. */
+      .tags {
+        display: flex;
+        flex-wrap: wrap; /* FIX */
+        gap: 0.5rem;
+      }
+      .tag { flex: 0 0 120px; background: #e3f2fd; padding: 0.5rem; text-align: center; }
+
+      /* ===== BUG 2: absolute badge flies to the page corner =====
+         BROKEN:  .card had no position, so .badge was measured from the <body>.
+         FIXED:   position: relative on the PARENT makes it the reference box. */
+      .card {
+        position: relative; /* FIX */
+        background: #eee;
+        padding: 2rem 1rem;
+        margin-top: 1rem;
+      }
+      .badge { position: absolute; top: 8px; right: 8px; background: crimson; color: white; padding: 2px 8px; border-radius: 99px; }
+
+      /* ===== BUG 3: image causes horizontal scroll =====
+         BROKEN:  a 1200px-wide image is wider than a 320px phone.
+         FIXED:   max-width: 100% shrinks it to its container; height: auto keeps the ratio. */
+      img {
+        max-width: 100%; /* FIX */
+        height: auto; /* FIX */
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Break and fix</h1>
+
+    <div class="tags">
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+      <span class="tag">Git</span><span class="tag">React</span>
+    </div>
+
+    <div class="card">
+      <span class="badge">New</span>
+      <p>The badge should sit in this card's top-right corner.</p>
+    </div>
+
+    <img
+      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='300'%3E%3Crect width='1200' height='300' fill='%2390caf9'/%3E%3C/svg%3E"
+      alt="Wide blue banner, 1200 pixels wide"
+      width="1200"
+      height="300"
+    />
+  </body>
+</html>

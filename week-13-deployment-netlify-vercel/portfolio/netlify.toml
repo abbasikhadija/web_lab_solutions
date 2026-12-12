@@ -1,0 +1,10 @@
+# Netlify build settings for a Vite React app
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Needed later for React Router: send every path to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

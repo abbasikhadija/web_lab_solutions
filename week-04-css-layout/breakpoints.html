@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Activity D: mobile-first breakpoints (no auto-fit; we write the queries) -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile-first breakpoints</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { font-family: system-ui, sans-serif; padding: 1rem; margin: 0; }
+      .photo { background: #ddd; padding: 2rem 1rem; text-align: center; }
+
+      /* BASE = smallest screen (320px). No media query. 1 column. */
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      /* Small: 640px and wider -> 2 columns */
+      @media (min-width: 640px) {
+        .gallery { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* Medium: 768px and wider -> 3 columns */
+      @media (min-width: 768px) {
+        .gallery { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      /* Large: 1024px and wider -> 4 columns */
+      @media (min-width: 1024px) {
+        .gallery { grid-template-columns: repeat(4, 1fr); }
+      }
+
+      /* Extra large: 1280px and wider -> still 4 columns, bigger gap */
+      @media (min-width: 1280px) {
+        .gallery { gap: 2rem; }
+      }
+      /* Mobile-first = base styles for phones, then min-width adds complexity.
+         (Desktop-first would use max-width to take things away.) */
+    </style>
+  </head>
+  <body>
+    <h1>Breakpoints</h1>
+    <section class="gallery">
+      <div class="photo">1</div><div class="photo">2</div><div class="photo">3</div>
+      <div class="photo">4</div><div class="photo">5</div><div class="photo">6</div>
+      <div class="photo">7</div><div class="photo">8</div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Week 02: Activities A–F all in one semantic profile page -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Profile page of Sultan, a web engineering student." />
+    <title>Sultan | Profile</title>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <h1>Sultan</h1>
+      <!-- nav = the main navigation links -->
+      <nav>
+        <ul>
+          <li><a href="profile.html">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="contact.html">Contact page</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <!-- main = the main content, only one per page -->
+    <main>
+      <!-- article = content that makes sense on its own -->
+      <article id="about" class="card">
+        <h2>About me</h2>
+        <p>
+          I am a Computer Science student at Sukkur IBA University. I am learning
+          <strong>web engineering</strong> and I enjoy building full-stack apps.
+        </p>
+        <p class="muted">I usually code late at night with a cup of tea.</p>
+
+        <!-- Activity C: figure + figcaption, alt describes the image -->
+        <figure>
+          <img
+            src="images/me.svg"
+            alt="Illustration of a student working on a laptop"
+            width="300"
+            height="200"
+          />
+          <figcaption>My study setup</figcaption>
+        </figure>
+
+        <!-- section = a thematic group with its own heading -->
+        <section id="skills">
+          <h3>Skills</h3>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Git</li>
+          </ul>
+        </section>
+
+        <!-- Activity E: mini data table -->
+        <section>
+          <h3>My tools</h3>
+          <table>
+            <caption>Tools and my comfort level</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">Comfort</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">HTML</th>
+                <td>Strong</td>
+              </tr>
+              <tr>
+                <th scope="row">CSS</th>
+                <td>Comfortable</td>
+              </tr>
+              <tr>
+                <th scope="row">Git</th>
+                <td>Beginner</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </article>
+
+      <!-- aside = side content related to the page -->
+      <aside>
+        <h2>Currently learning</h2>
+        <p>JavaScript DOM and React</p>
+      </aside>
+
+      <!-- ===== FORM ===== -->
+      <!-- Activity D: contact form with text, email, tel, select, textarea, checkbox, submit -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <form action="#" method="post">
+          <div>
+            <!-- for="name" must match id="name" so clicking the label focuses the input -->
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="">Choose one</option>
+              <option value="help">Help</option>
+              <option value="feedback">Feedback</option>
+              <option value="project">Project idea</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+          <div>
+            <!-- label wrapping the input also links them -->
+            <label>
+              <input type="checkbox" name="terms" required />
+              I accept the terms
+            </label>
+          </div>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <p>&copy; 2026 Sultan. All rights reserved.</p>
+      <p><a href="mailto:sultan@example.com">Email me</a></p>
+      <!-- Activity C: three external links; rel makes target="_blank" safe -->
+      <ul>
+        <li><a href="https://github.com/sultanshahdev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Activities C + D: to-do list saved in localStorage.
+     D changes done: Enter key adds (form + preventDefault) AND empty-state message. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple to-do</title>
+  </head>
+  <body>
+    <h1>My tasks</h1>
+
+    <!-- Wrapped in a form so pressing Enter submits -->
+    <form id="todo-form">
+      <input id="task" placeholder="e.g. Buy milk" />
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="empty">Nothing here yet.</p>
+    <ul id="list"></ul>
+
+    <script>
+      const form = document.querySelector("#todo-form");
+      const input = document.querySelector("#task");
+      const list = document.querySelector("#list");
+      const emptyMessage = document.querySelector("#empty");
+
+      // 1. LOAD — one key "todos" holds the whole array as a JSON string.
+      //    ?? "[]" : first visit, nothing saved, start with an empty list.
+      let todos = JSON.parse(localStorage.getItem("todos") ?? "[]");
+
+      // 2. SAVE — array -> string (localStorage only stores strings)
+      function save() {
+        localStorage.setItem("todos", JSON.stringify(todos));
+      }
+
+      // 3. SHOW — redraw the whole list from the array
+      function show() {
+        list.replaceChildren(); // clear old <li>s
+
+        // Activity D: empty state
+        emptyMessage.hidden = todos.length !== 0;
+
+        for (let i = 0; i < todos.length; i++) {
+          const li = document.createElement("li");
+          li.textContent = todos[i] + " ";
+
+          // Delete button for this task
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "×";
+          del.addEventListener("click", () => {
+            todos.splice(i, 1); // remove 1 item at index i
+            save();
+            show();
+          });
+
+          li.append(del);
+          list.append(li);
+        }
+      }
+
+      // 4. ADD — on submit (button click OR Enter key)
+      form.addEventListener("submit", (e) => {
+        e.preventDefault(); // no page reload
+        const text = input.value.trim();
+        if (!text) return;
+        todos.push(text);
+        input.value = "";
+        save();
+        show();
+      });
+
+      show(); // paint whatever was loaded from storage
+    </script>
+  </body>
+</html>

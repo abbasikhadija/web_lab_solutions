@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Events example: input + submit without a page reload -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events</title>
+  </head>
+  <body>
+    <form id="add-form">
+      <label for="task">Task</label>
+      <input id="task" name="text" placeholder="A task" />
+      <button type="submit">Add</button>
+    </form>
+    <p id="live"></p>
+    <ul id="list"></ul>
+
+    <script>
+      const form = document.querySelector("#add-form");
+      const input = document.querySelector("#task");
+      const live = document.querySelector("#live");
+      const list = document.querySelector("#list");
+
+      // "input" fires on every keystroke
+      input.addEventListener("input", () => {
+        live.textContent = "You typed: " + input.value;
+      });
+
+      // Listen for "submit" on the FORM (works for Enter key and the button)
+      form.addEventListener("submit", (e) => {
+        e.preventDefault(); // stop the browser from reloading the page
+        const text = input.value.trim();
+        if (!text) return; // ignore empty input
+
+        const li = document.createElement("li");
+        li.textContent = text; // textContent, never innerHTML, for user text
+        list.append(li);
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>

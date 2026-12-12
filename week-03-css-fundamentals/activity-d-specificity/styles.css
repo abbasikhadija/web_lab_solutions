@@ -1,0 +1,35 @@
+/* Activity D — rules in this exact order.
+   Specificity = (ids, classes, elements). Bigger number from the left wins. */
+
+/* 1) Element selector: 0,0,1 */
+p {
+  color: green;
+}
+
+/* 2) Class selector: 0,1,0 — beats p */
+.intro {
+  color: blue;
+}
+
+/* 3) Element + class: 0,1,1 — beats .intro */
+p.intro {
+  color: purple;
+}
+
+/* 4) ID + element: 1,0,1 — beats everything above */
+#main p {
+  color: navy;
+}
+
+/* ---------------- Screenshot steps ----------------
+   #1  All four active            -> NAVY   (#main p has the highest specificity 1,0,1)
+   #2  Comment out "#main p"      -> PURPLE (p.intro 0,1,1 beats .intro 0,1,0)
+   #3  Also comment out p.intro   -> BLUE   (.intro 0,1,0 beats p 0,0,1)
+   #4  Keep only:  p {color: green;}  p {color: crimson;}
+                                  -> CRIMSON (same specificity, so the LAST rule wins = source order)
+   #5  Add style="color: hotpink" on the <p>
+                                  -> HOTPINK (inline styles beat all stylesheet selectors)
+
+   Cascade order the browser uses:
+   1. Importance (!important)  2. Specificity  3. Source order (last wins)
+*/

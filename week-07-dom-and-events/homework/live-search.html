@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Homework Task 2: live search over 20 items, ignore case, empty state -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live search</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+      input { width: 100%; padding: 0.5rem; font: inherit; }
+    </style>
+  </head>
+  <body>
+    <h1>Search fruits</h1>
+    <label for="search">Search</label>
+    <input id="search" type="search" placeholder="Type to filter..." />
+    <p id="empty" hidden>No matches found.</p>
+    <ul id="list"></ul>
+
+    <script>
+      const items = [
+        "Apple", "Apricot", "Banana", "Blueberry", "Cherry",
+        "Coconut", "Date", "Dragon fruit", "Fig", "Grape",
+        "Guava", "Kiwi", "Lemon", "Lychee", "Mango",
+        "Orange", "Papaya", "Peach", "Pineapple", "Watermelon",
+      ];
+
+      const search = document.querySelector("#search");
+      const list = document.querySelector("#list");
+      const emptyMessage = document.querySelector("#empty");
+
+      function show(query) {
+        const q = query.trim().toLowerCase(); // lower case on BOTH sides = ignore case
+        const matches = items.filter((item) => item.toLowerCase().includes(q));
+
+        list.replaceChildren();
+        for (const item of matches) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          list.append(li);
+        }
+        emptyMessage.hidden = matches.length !== 0; // show "No matches" only when empty
+      }
+
+      // "input" fires on every keystroke -> filter as you type
+      search.addEventListener("input", () => show(search.value));
+
+      show(""); // show all 20 on load
+    </script>
+  </body>
+</html>

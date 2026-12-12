@@ -1,0 +1,21 @@
+/* Activity A: these rules replace the old style="" attributes */
+
+/* was: <body style="background: #f4f1ea; font-family: Georgia, serif;"> */
+body {
+  background: #f4f1ea;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* was: <h1 style="color: navy; font-size: 2rem;"> */
+h1 {
+  color: navy;
+  font-size: 2rem;
+}
+
+/* was: <p style="color: #333; font-size: 1.125rem; line-height: 1.6;"> */
+/* One rule now styles every paragraph — no repetition */
+p {
+  color: #333;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}

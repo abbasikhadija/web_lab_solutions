@@ -1,0 +1,74 @@
+/* Homework Task 3: Week 02 profile made responsive. Mobile-first (320px base). */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #222;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ---- Header + nav: stacked on phones ---- */
+header {
+  background: #1a237e;
+  color: white;
+  padding: 1rem;
+}
+header h1 { margin: 0 0 0.5rem; }
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap; /* links wrap instead of overflowing */
+  gap: 0.75rem;
+}
+nav a { color: white; }
+
+/* ---- Main: one column on phones ---- */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card, aside, #contact {
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ---- Form: full-width inputs on phones ---- */
+form div { margin-bottom: 0.75rem; }
+label { display: block; font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+}
+input[type="checkbox"] { width: auto; }
+
+/* Tables can be wider than a phone: let only the table scroll */
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 0.4rem; text-align: left; }
+
+footer { padding: 1rem; background: #eee; }
+
+/* ---- Tablet and up: header in one row, content + sidebar side by side ---- */
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header h1 { margin: 0; }
+  main {
+    grid-template-columns: 2fr 1fr;
+  }
+  #contact {
+    grid-column: 1 / -1; /* form spans both columns */
+  }
+}
